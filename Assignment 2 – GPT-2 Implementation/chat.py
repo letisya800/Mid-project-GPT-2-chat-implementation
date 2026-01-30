@@ -1,4 +1,27 @@
+"""
+This script runs a GPT-2 model that was fine-tuned using an
+Instruction → Response format and allows interactive use
+from the command line.
 
+It loads the saved checkpoint of the trained model, creates
+a matching tokenizer, and switches the model to evaluation
+mode so it is used only for text generation and not for
+further training.
+
+On each iteration, the user types an instruction and
+optionally an additional input. The text is formatted in
+exactly the same way it was during training, converted into
+token IDs, and passed to the generation function with
+controlled sampling (temperature and top-k).
+
+The generated tokens are decoded back into readable text.
+Only the newly produced part after the prompt is printed,
+and the output is trimmed if the model starts generating
+new section headers such as “### Instruction” or “### Input”.
+
+This file is intended for inference and demonstration
+purposes only, not for training the model.
+"""
 import torch
 import tiktoken
 
@@ -110,3 +133,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
