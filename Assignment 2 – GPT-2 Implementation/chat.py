@@ -1,4 +1,5 @@
 """
+------------------------------------------------------------
 This script runs a GPT-2 model that was fine-tuned using an
 Instruction → Response format and allows interactive use
 from the command line.
@@ -21,6 +22,7 @@ new section headers such as “### Instruction” or “### Input”.
 
 This file is intended for inference and demonstration
 purposes only, not for training the model.
+---------------------------------------------------------
 """
 import torch
 import tiktoken
@@ -133,4 +135,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
